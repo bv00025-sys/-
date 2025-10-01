@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 숏폼 영상 제작 서비스 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Indigo/Teal Professional (Indigo for structure, Teal for action/selection) -->
+    <!-- Application Structure Plan: Modified the modal flow. After submission, the form content is replaced by a clear Confirmation Screen instructing the user to paste the copied text into KakaoTalk and providing a link button to switch to the messenger app (kakaotalk:// deep link). -->
+    <!-- Visualization & Content Choices: Process visualization using a CSS flexbox timeline. Interactive elements are custom-styled checkboxes (HTML/CSS/JS) for selecting content types and platforms, providing better UX than standard inputs. No charts needed as content is procedural. All visuals achieved with Tailwind CSS, confirming NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+        /* Style for process step connectors */
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            height: calc(100% - 4rem);
+            width: 2px;
+            background-color: #e5e7eb; /* gray-200 */
+            z-index: -1;
+        }
+         @media (min-width: 768px) {
+            .step-connector::after {
+                top: 50%;
+                left: 2rem;
+                width: calc(100% - 4rem);
+                height: 2px;
+            }
+        }
+
+        /* Custom Checkbox Styling */
+        .custom-checkbox {
+            transition: all 0.2s ease-in-out;
+            border-color: #e5e7eb; /* initial border gray */
+        }
+        .custom-checkbox:hover {
+            border-color: #6366f1; /* indigo-500 hover */
+        }
+        .custom-checkbox.selected {
+            border-color: #0d9488; /* teal-600 */
+            background-color: #f0fdfa; /* teal-50 */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* subtle shadow on select */
+        }
+        .custom-checkbox.selected .checkbox-circle {
+            background-color: #0d9488; /* teal-600 */
+            border-color: #0d9488; /* teal-600 */
+        }
+        .checkbox-circle {
+            flex-shrink-0;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            height: 1.5rem;
+            width: 1.5rem;
+            border-radius: 9999px;
+            border-width: 2px;
+            border-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease-in-out;
+        }
+        .checkbox-icon {
+            color: white;
+            font-size: 0.875rem;
+            transform: scale(0);
+            transition: transform 0.2s ease-in-out;
+        }
+        .custom-checkbox.selected .checkbox-icon {
+            transform: scale(1);
+        }
+
+        /* General styles */
+        .remove-btn {
+            line-height: 1;
+        }
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0d9488; /* teal-600 */
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Modal visibility fix: Using standard hidden class for initial state, relying on JS to toggle 'hidden' */
+        .modal-overlay {
+            /* Kept for semantic consistency but initial visibility handled by 'hidden' class in HTML */
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-100 text-slate-800">
+
+    <div class="container mx-auto max-w-4xl px-4 py-12 md:py-20">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">🎬 숏폼 영상 제작 서비스 가이드</h1>
+            <p class="text-lg md:text-xl text-slate-600">고객님이 촬영하신 원본 자료를 받아 효과적인 숏폼 콘텐츠로 제작해 드립니다.</p>
+        </header>
+
+        <main class="space-y-12 md:space-y-16">
+            
+            <section id="preparation" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
+                <!-- 수정된 타이틀 섹션: 모바일에서 줄바꿈 및 정렬 개선 -->
+                <h2 class="text-2xl font-bold text-slate-900 mb-1 flex items-start flex-wrap">
+                    <span class="bg-red-600 text-white text-sm font-semibold mr-3 mb-2 px-2.5 py-1 rounded-full">필독</span> 1. 제작 준비물 및 필수 조건
+                </h2>
+                <p class="text-slate-600 mb-6">성공적인 제작 착수를 위해 아래 항목들을 준비해 주세요.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-yellow-50 border-2 border-yellow-400 p-4 rounded-xl col-span-1 md:col-span-2 shadow-inner">
+                        <h3 class="font-bold text-yellow-800">⚠️ 최소 소스 파일 조건</h3>
+                        <p class="text-yellow-700">사진 및 영상 파일을 포함하여, <span class="font-bold">최소 20개 이상</span>의 소스 파일을 제공해 주셔야 제작이 시작됩니다.</p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="OriginalVideo">
+                        <h3 class="font-semibold text-slate-800">원본 영상</h3>
+                        <p class="text-sm text-slate-500">가로/세로 무관, FHD급 화질 권장</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="KeyMent">
+                        <h3 class="font-semibold text-slate-800">핵심 멘트</h3>
+                        <p class="text-sm text-slate-500">강조할 텍스트, 슬로건, 자막 등</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="DesignGuide">
+                        <h3 class="font-semibold text-slate-800">디자인 요소 (선택)</h3>
+                        <p class="text-sm text-slate-500">로고, 브랜드 컬러, 폰트 가이드</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="BGMSpreference">
+                        <h3 class="font-semibold text-slate-800">BGM 선호 (선택)</h3>
+                        <p class="text-sm text-slate-500">원하는 스타일 (없으면 전문가 선택)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="process" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-left">2. 제작 절차 및 수정 규정</h2>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-8 md:space-y-0 md:space-x-4">
+                    <div class="relative flex-1 text-center w-full md:w-auto step-connector">
+                        <div class="mx-auto w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold mb-2 shadow-md">1</div>
+                        <h3 class="font-semibold text-indigo-700">자료 접수</h3>
+                        <p class="text-sm text-slate-600">소스 파일 및 요청사항 전달</p>
+                    </div>
+                    <div class="relative flex-1 text-center w-full md:w-auto step-connector">
+                        <div class="mx-auto w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold mb-2 shadow-md">2</div>
+                        <h3 class="font-semibold text-indigo-700">시안 제작</h3>
+                        <p class="text-sm text-slate-600">1차 편집본 검토</p>
+                    </div>
+                    <div class="relative flex-1 text-center w-full md:w-auto step-connector">
+                        <div class="mx-auto w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold mb-2 shadow-md">3</div>
+                        <h3 class="font-semibold text-indigo-700">수정 반영</h3>
+                        <p class="text-sm text-slate-600">기본 2차 수정까지 포함</p>
+                    </div>
+                    <div class="relative flex-1 text-center w-full md:w-auto">
+                        <div class="mx-auto w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold mb-2 shadow-md">4</div>
+                        <h3 class="font-semibold text-indigo-700">최종 납품</h3>
+                        <p class="text-sm text-slate-600">고화질 영상 파일 전달</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-center bg-indigo-50 p-4 rounded-xl shadow-inner border border-indigo-200">
+                    <p class="font-semibold text-indigo-800">수정은 기본 <span class="font-bold">2회</span>까지 가능하며, 2회 초과 시 수정이 불가하니 신중한 요청 부탁드립니다.</p>
+                </div>
+            </section>
+
+            <section id="content-type" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">3. 주요 숏폼 콘텐츠 유형 선택</h2>
+                <p class="text-slate-600 mb-6">가장 중요하게 생각하시는 콘텐츠 유형을 <span class="font-bold">체크</span>해 주세요. (중복 선택 가능)</p>
+                <div id="contentTypeCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200" role="checkbox" aria-checked="false" tabindex="0" data-value="스토리텔링형">
+                        <div class="flex items-start">
+                            <div class="checkbox-circle">
+                                <span class="checkbox-icon">✔</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">스토리텔링형</h3>
+                                <p class="text-sm text-slate-600">브랜드 가치를 자연스럽게 전달 (예: 전/후 비교, 일상 활용법)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200" role="checkbox" aria-checked="false" tabindex="0" data-value="트렌드형">
+                         <div class="flex items-start">
+                            <div class="checkbox-circle">
+                                <span class="checkbox-icon">✔</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">트렌드형</h3>
+                                <p class="text-sm text-slate-600">유행 음악/밈을 활용해 흥미 유발 (예: 댄스 챌린지)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200" role="checkbox" aria-checked="false" tabindex="0" data-value="브랜드 홍보형">
+                         <div class="flex items-start">
+                            <div class="checkbox-circle">
+                                <span class="checkbox-icon">✔</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">브랜드 홍보형</h3>
+                                <p class="text-sm text-slate-600">핵심 기능을 명확히 강조 (예: "3초 만에 특징 요약")</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200" role="checkbox" aria-checked="false" tabindex="0" data-value="감성형">
+                         <div class="flex items-start">
+                            <div class="checkbox-circle">
+                                <span class="checkbox-icon">✔</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-800">감성형</h3>
+                                <p class="text-sm text-slate-600">브랜드 무드 및 고급스러움 강조 (예: 제품 언박싱)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="channels" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">4. 활용 채널 선택</h2>
+                <p class="text-slate-600 mb-6">주로 영상을 배포하실 채널에 <span class="font-bold">체크</span>해 주세요. 해당 플랫폼에 최적화하여 납품됩니다.</p>
+                <div id="channelCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200 flex items-center" role="checkbox" aria-checked="false" tabindex="0" data-value="인스타그램 릴스 (Reels)">
+                        <div class="checkbox-circle">
+                             <span class="checkbox-icon">✔</span>
+                        </div>
+                        <span class="font-semibold">인스타그램 릴스 (Reels)</span>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200 flex items-center" role="checkbox" aria-checked="false" tabindex="0" data-value="유튜브 쇼츠 (Shorts)">
+                        <div class="checkbox-circle">
+                             <span class="checkbox-icon">✔</span>
+                        </div>
+                        <span class="font-semibold">유튜브 쇼츠 (Shorts)</span>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200 flex items-center" role="checkbox" aria-checked="false" tabindex="0" data-value="틱톡 (TikTok)">
+                        <div class="checkbox-circle">
+                             <span class="checkbox-icon">✔</span>
+                        </div>
+                        <span class="font-semibold">틱톡 (TikTok)</span>
+                    </div>
+                    <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200 flex items-center" role="checkbox" aria-checked="false" tabindex="0" data-value="네이버/카카오 영상 광고">
+                        <div class="checkbox-circle">
+                             <span class="checkbox-icon">✔</span>
+                        </div>
+                        <span class="font-semibold">네이버/카카오 영상 광고</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="links" class="text-center">
+                 <h2 class="text-2xl font-bold text-slate-900 mb-6">5. 포트폴리오 및 레퍼런스</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200">
+                         <h3 class="text-xl font-bold text-slate-900 mb-2">🔗 저희 포트폴리오</h3>
+                         <p class="text-slate-600 mb-4">제작된 영상들의 퀄리티를 직접 확인해 보세요.</p>
+                         <a href="https://drive.google.com/drive/folders/1TB3FPJyT48y8z_EzP-TOGcOJcc23-6WF" target="_blank" rel="noopener noreferrer" class="inline-block bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 transition-colors shadow-lg">
+                             포트폴리오 및 성공 사례 보기
+                         </a>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">✨ 추가 레퍼런스 스타일 첨부 (복수 가능)</h3>
+                        <p class="text-slate-600 mb-4">특별히 원하는 영상 스타일이 있다면 아래 <span class="font-bold">[+ 참고 링크 추가] 버튼</span>을 눌러 링크를 입력해 주세요.</p>
+                        
+                        <div id="referenceLinksContainer" class="space-y-3">
+                            <!-- Initial link input field -->
+                        </div>
+
+                        <button id="addLinkButton" type="button" class="mt-4 w-full md:w-auto bg-teal-600 text-white font-semibold px-4 py-2 rounded-xl hover:bg-teal-700 transition-colors flex items-center justify-center mx-auto shadow-md">
+                            <span class="text-xl mr-2">+</span> 참고 링크 추가
+                        </button>
+                    </div>
+                 </div>
+            </section>
+
+            <div class="mt-16 text-center">
+                <button id="openModalButton" class="bg-teal-600 text-white font-bold text-xl px-10 py-4 rounded-xl shadow-2xl hover:bg-teal-700 transition-colors transform hover:scale-[1.02]">
+                    요청하기
+                </button>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-16 text-slate-500">
+            <p>&copy; 2025 Your Company Name. All Rights Reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- MODAL: Section 6 - Client Info Input (Hidden initially) -->
+    <div id="requestModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-2xl transform transition-all duration-300 max-h-[90vh] overflow-y-auto">
+            
+            <!-- 1. Form Input Screen -->
+            <div id="formScreen">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 text-center border-b pb-3">✅ 제작 요청서 최종 제출</h2>
+                <p class="text-slate-600 mb-8 text-center">작성하신 선호도와 요청 내용을 전달할 <span class="font-bold">고객 정보</span>를 입력해 주세요.</p>
+                
+                <div class="space-y-6">
+                    
+                    <!-- Customer Info -->
+                    <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-indigo-600 shadow-inner">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                            <span class="mr-2 text-indigo-600 text-2xl">①</span> 고객 및 연락처 정보
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customerName" class="block text-sm font-bold text-slate-700 mb-1">고객명/담당자 이름 (필수)</label>
+                                <input type="text" id="customerName" placeholder="예: 홍길동" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            </div>
+                            <div>
+                                <label for="brandName" class="block text-sm font-bold text-slate-700 mb-1">업체명/브랜드명 (필수)</label>
+                                <input type="text" id="brandName" placeholder="예: [브랜드명]" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            </div>
+                            <div>
+                                <label for="customerPhone" class="block text-sm font-bold text-slate-700 mb-1">연락처 (필수)</label>
+                                <input type="tel" id="customerPhone" placeholder="예: 010-XXXX-XXXX" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            </div>
+                            <div>
+                                <label for="customerEmail" class="block text-sm font-bold text-slate-700 mb-1">이메일 (선택)</label>
+                                <input type="email" id="customerEmail" placeholder="예: example@mail.com" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Memo -->
+                    <div class="bg-slate-50 p-6 rounded-xl border-l-4 border-indigo-600 shadow-inner">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                            <span class="mr-2 text-indigo-600 text-2xl">②</span> 간단 요청 사항 및 문의 내용
+                        </h3>
+                        <div>
+                            <label for="simpleMemo" class="block text-sm font-bold text-slate-700 mb-1">궁금한 점이나 특별히 강조하고 싶은 내용을 자유롭게 적어주세요.</label>
+                            <textarea id="simpleMemo" rows="3" placeholder="예: 견적 관련 상세 문의, 다음 주 화요일 오후에 전화 상담 희망 등" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500"></textarea>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-center text-red-600 font-semibold pt-2">필수 정보를 모두 입력했는지 확인해 주세요.</p>
+                </div>
+
+                <div class="mt-8 flex justify-end space-x-3">
+                    <button id="closeModalButton" class="bg-slate-300 text-slate-800 font-semibold px-6 py-2 rounded-xl hover:bg-slate-400 transition-colors shadow-md">
+                        취소하고 돌아가기
+                    </button>
+                    <button id="modalSaveButton" class="bg-teal-600 text-white font-bold px-6 py-2 rounded-xl hover:bg-teal-700 transition-colors shadow-md">
+                        요청서 제출 및 내용 복사하기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Confirmation Screen (Hidden Initially) -->
+            <div id="confirmationScreen" class="hidden text-center p-4">
+                <div class="bg-green-50 p-6 rounded-xl border-4 border-green-300 mb-8">
+                    <h3 class="text-3xl font-bold text-green-700 mb-4 flex items-center justify-center">
+                        <span class="mr-3">🎉 복사 완료!</span>
+                    </h3>
+                    <p class="text-xl text-slate-800 font-semibold">요청 내용이 클립보드에 복사되었습니다.</p>
+                    <p class="text-lg text-slate-600 mt-2">지금 바로 <span class="font-bold">상담 중인 카카오톡 채팅방</span>에 <span class="font-bold">붙여넣기(Ctrl+V)</span>하여 제출해 주세요!</p>
+                </div>
+                
+                <!-- The generic kakaotalk:// deep link is generally unreliable across all environments. Removing it and replacing with a generic instruction is safer. -->
+                
+                <button id="closeFinalModalButton" class="mt-4 w-full md:w-auto bg-teal-600 text-white font-semibold text-xl px-8 py-3 rounded-xl shadow-xl hover:bg-teal-700 transition-colors transform hover:scale-105">
+                    확인 후 팝업 닫기
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification (Kept but not used in this flow) -->
+    <div id="toast" class="hidden">텍스트가 클립보드에 복사되었습니다! 새 Google 문서에 붙여넣기(Ctrl+V) 해주세요.</div>
+
+    <script>
+        // Checkbox Toggle Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.custom-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                const toggleCheckbox = () => {
+                    const isSelected = checkbox.classList.toggle('selected');
+                    checkbox.setAttribute('aria-checked', isSelected);
+                };
+                
+                checkbox.addEventListener('click', toggleCheckbox);
+                checkbox.addEventListener('keydown', (e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        e.preventDefault();
+                        toggleCheckbox();
+                    }
+                });
+            });
+
+            // --- Dynamic Link Input Logic ---
+            const container = document.getElementById('referenceLinksContainer');
+            const addButton = document.getElementById('addLinkButton');
+
+            const createInputField = (isInitial = false) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex items-center space-x-2';
+                
+                const input = document.createElement('input');
+                input.type = 'url';
+                input.name = 'reference_link';
+                input.placeholder = 'https://youtu.be/... (참고 영상 링크)';
+                input.className = 'flex-grow px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500';
+                
+                wrapper.appendChild(input);
+
+                if (!isInitial) {
+                    const removeButton = document.createElement('button');
+                    removeButton.type = 'button';
+                    removeButton.className = 'remove-btn text-red-600 hover:text-red-800 font-bold p-2 transition-colors rounded-full';
+                    removeButton.innerHTML = '✕';
+                    
+                    removeButton.onclick = () => {
+                        container.removeChild(wrapper);
+                    };
+                    wrapper.appendChild(removeButton);
+                }
+                
+                container.appendChild(wrapper);
+            };
+
+            createInputField(true);
+            addButton.addEventListener('click', () => {
+                createInputField(false);
+            });
+            // --- End Dynamic Link Input Logic ---
+
+            // --- Modal and Save/Export Logic (Clipboard Copy + Confirmation Screen) ---
+            const modal = document.getElementById('requestModal');
+            const openModalButton = document.getElementById('openModalButton');
+            const formScreen = document.getElementById('formScreen');
+            const confirmationScreen = document.getElementById('confirmationScreen');
+            const modalSaveButton = document.getElementById('modalSaveButton');
+            const closeModalButton = document.getElementById('closeModalButton');
+            const closeFinalModalButton = document.getElementById('closeFinalModalButton');
+            
+            // Function to reset modal view
+            const resetModalView = () => {
+                formScreen.classList.remove('hidden');
+                confirmationScreen.classList.add('hidden');
+            };
+
+            // Modal Open/Close Handlers
+            openModalButton.addEventListener('click', () => {
+                resetModalView(); // Ensure we show the form first
+                modal.classList.remove('hidden'); // Use standard Tailwind toggle
+            });
+
+            closeModalButton.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+            
+            closeFinalModalButton.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+
+            // Close modal when clicking outside (on the overlay)
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+
+
+            const collectSelectedItems = (containerId) => {
+                const selected = [];
+                const container = document.getElementById(containerId);
+                if (container) {
+                    container.querySelectorAll('.custom-checkbox.selected').forEach(cb => {
+                        selected.push(cb.dataset.value);
+                    });
+                }
+                return selected;
+            };
+
+            const collectReferenceLinks = () => {
+                const links = [];
+                container.querySelectorAll('input[name="reference_link"]').forEach(input => {
+                    const value = input.value.trim();
+                    if (value && value.startsWith('http')) {
+                        links.push(value);
+                    }
+                });
+                return links;
+            };
+
+            const generateReportText = () => {
+                const contentTypes = collectSelectedItems('contentTypeCheckboxes');
+                const channels = collectSelectedItems('channelCheckboxes');
+                const links = collectReferenceLinks();
+                
+                // Collect Client/Customer Info from modal inputs (Customer-facing fields)
+                const customerName = document.getElementById('customerName').value.trim() || '미입력';
+                const brandName = document.getElementById('brandName').value.trim() || '미입력';
+                const customerPhone = document.getElementById('customerPhone').value.trim() || '미입력';
+                const customerEmail = document.getElementById('customerEmail').value.trim() || '미입력';
+                const simpleMemo = document.getElementById('simpleMemo').value.trim() || '없음';
+
+
+                let reportText = "[🎬 숏폼 제작 요청서 - 자동 생성]\n\n";
+                reportText += "==================================\n\n";
+                
+                // Detailed Client/Consult Info Block
+                reportText += "### 1. 고객 정보 및 연락처\n";
+                reportText += `- 고객명/담당자: ${customerName}\n`;
+                reportText += `- 업체명/브랜드명: ${brandName}\n`;
+                reportText += `- 연락처 (필수): ${customerPhone}\n`;
+                reportText += `- 이메일 (선택): ${customerEmail}\n\n`;
+                
+                reportText += "### 2. 간단 요청 사항\n";
+                reportText += simpleMemo + "\n\n";
+                
+                reportText += "==================================\n\n";
+
+
+                // Section 3: Content Type
+                reportText += "### 3. [선택] 주요 콘텐츠 유형\n";
+                if (contentTypes.length > 0) {
+                    contentTypes.forEach(type => {
+                        reportText += `- ✅ ${type}\n`;
+                    });
+                } else {
+                    reportText += "- (선택된 유형 없음)\n";
+                }
+                reportText += "\n";
+
+                // Section 4: Channels
+                reportText += "### 4. [선택] 활용 채널\n";
+                if (channels.length > 0) {
+                    channels.forEach(channel => {
+                        reportText += `- ✅ ${channel}\n`;
+                    });
+                } else {
+                    reportText += "- (선택된 채널 없음)\n";
+                }
+                reportText += "\n";
+
+                // Section 5: Reference Links
+                reportText += "### 5. [입력] 참고 레퍼런스 링크\n";
+                if (links.length > 0) {
+                    links.forEach((link, index) => {
+                        reportText += `  ${index + 1}. ${link}\n`;
+                    });
+                } else {
+                    reportText += "- (입력된 링크 없음)\n";
+                }
+                reportText += "\n";
+
+                // Section 6: Mandatory Requirements (Confirmation for the agency)
+                reportText += "==================================\n";
+                reportText += "⚠️ 필수 확인 사항:\n";
+                reportText += "- 최소 소스 파일 20개 이상 제공 필요\n";
+                reportText += "- 수정은 기본 2차까지 가능\n";
+                reportText += "담당자 확인 후 연락드리겠습니다. 감사합니다.\n";
+
+                return reportText;
+            };
+
+            modalSaveButton.addEventListener('click', async () => {
+                const customerName = document.getElementById('customerName').value.trim();
+                const brandName = document.getElementById('brandName').value.trim();
+                const customerPhone = document.getElementById('customerPhone').value.trim();
+
+                if (!customerName || !brandName || !customerPhone) {
+                    alert("고객명, 업체명, 연락처는 필수로 입력해 주셔야 합니다.");
+                    return;
+                }
+
+                const reportText = generateReportText();
+                let copySuccessful = false;
+                
+                // 1. Try modern API (navigator.clipboard) or fallback (document.execCommand)
+                try {
+                    await navigator.clipboard.writeText(reportText);
+                    copySuccessful = true;
+                } catch (err) {
+                    // Fallback using execCommand for environments that block navigator.clipboard
+                    try {
+                        const tempTextArea = document.createElement('textarea');
+                        tempTextArea.value = reportText;
+                        tempTextArea.style.position = 'fixed';
+                        tempTextArea.style.left = '-9999px'; 
+                        document.body.appendChild(tempTextArea);
+                        tempTextArea.select();
+                        document.execCommand('copy'); 
+                        document.body.removeChild(tempTextArea);
+                        copySuccessful = true;
+                    } catch (err2) {
+                        copySuccessful = false; // Both attempts failed
+                    }
+                }
+
+                // Prepare and show the Confirmation Screen regardless of auto-copy success
+                formScreen.classList.add('hidden');
+                confirmationScreen.classList.remove('hidden');
+                
+                const confirmContent = document.getElementById('confirmationScreen').querySelector('.bg-green-50');
+                
+                if (copySuccessful) {
+                    // Success View
+                    confirmContent.innerHTML = `
+                        <h3 class="text-3xl font-bold text-green-700 mb-4 flex items-center justify-center">
+                            <span class="mr-3">🎉 복사 완료!</span>
+                        </h3>
+                        <p class="text-xl text-slate-800 font-semibold">요청 내용이 클립보드에 복사되었습니다.</p>
+                        <p class="text-lg text-slate-600 mt-2">지금 바로 <span class="font-bold">상담 중인 카카오톡 채팅방</span>에 <span class="font-bold">붙여넣기(Ctrl+V)</span>하여 제출해 주세요!</p>
+                    `;
+                } else {
+                    // Manual Copy Fallback View
+                    confirmContent.innerHTML = `
+                        <h3 class="text-3xl font-bold text-red-600 mb-4 flex items-center justify-center">
+                            <span class="mr-3">⚠️ 수동 복사 필요</span>
+                        </h3>
+                        <p class="text-xl text-slate-800 font-semibold mb-3">자동 복사에 실패했습니다.</p>
+                        <p class="text-base text-slate-600">아래 텍스트 박스 안의 내용을 <span class="font-bold">전체 선택</span> 후, <span class="font-bold">복사하기</span> 버튼을 눌러주세요.</p>
+                        <textarea id="manualTextarea" rows="8" class="w-full mt-4 p-3 border border-slate-300 rounded-lg text-sm" readonly>${reportText}</textarea>
+                        <button id="manualCopyButton" class="mt-3 bg-red-500 text-white font-bold px-6 py-2 rounded-xl hover:bg-red-600">
+                            텍스트 복사하기
+                        </button>
+                    `;
+                    
+                    // Attach manual copy handler for the fallback textarea
+                    document.getElementById('manualCopyButton').addEventListener('click', () => {
+                         const textarea = document.getElementById('manualTextarea');
+                         textarea.select();
+                         document.execCommand('copy');
+                         document.getElementById('manualCopyButton').textContent = '✅ 복사 완료!';
+                         document.getElementById('manualCopyButton').classList.replace('bg-red-500', 'bg-green-600');
+                    });
+                }
+            });
+            // --- End Modal and Save/Export Logic ---
+        });
+    </script>
+</body>
+</html>
