@@ -8,10 +8,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Indigo/Teal Professional (Indigo for structure, Teal for action/selection) -->
-    <!-- Application Structure Plan: Modified the modal flow. After submission, the form content is replaced by a clear Confirmation Screen instructing the user to paste the copied text into KakaoTalk and providing a link button to switch to the messenger app (kakaotalk:// deep link). -->
-    <!-- Visualization & Content Choices: Process visualization using a CSS flexbox timeline. Interactive elements are custom-styled checkboxes (HTML/CSS/JS) for selecting content types and platforms, providing better UX than standard inputs. No charts needed as content is procedural. All visuals achieved with Tailwind CSS, confirming NO SVG/Mermaid. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <style>
         body {
             font-family: 'Noto Sans KR', 'Inter', sans-serif;
@@ -54,7 +50,7 @@
             border-color: #0d9488; /* teal-600 */
         }
         .checkbox-circle {
-            flex-shrink-0;
+            flex-shrink: 0;
             margin-right: 0.75rem;
             margin-top: 0.25rem;
             height: 1.5rem;
@@ -96,7 +92,6 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
-        /* Modal visibility fix: Using standard hidden class for initial state, relying on JS to toggle 'hidden' */
         .modal-overlay {
             /* Kept for semantic consistency but initial visibility handled by 'hidden' class in HTML */
         }
@@ -114,40 +109,8 @@
 
         <main class="space-y-12 md:space-y-16">
             
-            <section id="preparation" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
-                <!-- 수정된 타이틀 섹션: 모바일에서 줄바꿈 및 정렬 개선 -->
-                <h2 class="text-2xl font-bold text-slate-900 mb-1 flex items-start flex-wrap">
-                    <span class="bg-red-600 text-white text-sm font-semibold mr-3 mb-2 px-2.5 py-1 rounded-full">필독</span> 1. 제작 준비물 및 필수 조건
-                </h2>
-                <p class="text-slate-600 mb-6">성공적인 제작 착수를 위해 아래 항목들을 준비해 주세요.</p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-yellow-50 border-2 border-yellow-400 p-4 rounded-xl col-span-1 md:col-span-2 shadow-inner">
-                        <h3 class="font-bold text-yellow-800">⚠️ 최소 소스 파일 조건</h3>
-                        <p class="text-yellow-700">사진 및 영상 파일을 포함하여, <span class="font-bold">최소 20개 이상</span>의 소스 파일을 제공해 주셔야 제작이 시작됩니다.</p>
-                    </div>
-
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="OriginalVideo">
-                        <h3 class="font-semibold text-slate-800">원본 영상</h3>
-                        <p class="text-sm text-slate-500">가로/세로 무관, FHD급 화질 권장</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="KeyMent">
-                        <h3 class="font-semibold text-slate-800">핵심 멘트</h3>
-                        <p class="text-sm text-slate-500">강조할 텍스트, 슬로건, 자막 등</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="DesignGuide">
-                        <h3 class="font-semibold text-slate-800">디자인 요소 (선택)</h3>
-                        <p class="text-sm text-slate-500">로고, 브랜드 컬러, 폰트 가이드</p>
-                    </div>
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm data-prep" data-key="BGMSpreference">
-                        <h3 class="font-semibold text-slate-800">BGM 선호 (선택)</h3>
-                        <p class="text-sm text-slate-500">원하는 스타일 (없으면 전문가 선택)</p>
-                    </div>
-                </div>
-            </section>
-
             <section id="process" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
-                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-left">2. 제작 절차 및 수정 규정</h2>
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-left">1. 제작 절차 및 수정 규정</h2>
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-8 md:space-y-0 md:space-x-4">
                     <div class="relative flex-1 text-center w-full md:w-auto step-connector">
                         <div class="mx-auto w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold mb-2 shadow-md">1</div>
@@ -176,7 +139,7 @@
             </section>
 
             <section id="content-type" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
-                <h2 class="text-2xl font-bold text-slate-900 mb-2">3. 주요 숏폼 콘텐츠 유형 선택</h2>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">2. 주요 숏폼 콘텐츠 유형 선택</h2>
                 <p class="text-slate-600 mb-6">가장 중요하게 생각하시는 콘텐츠 유형을 <span class="font-bold">체크</span>해 주세요. (중복 선택 가능)</p>
                 <div id="contentTypeCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200" role="checkbox" aria-checked="false" tabindex="0" data-value="스토리텔링형">
@@ -227,7 +190,7 @@
             </section>
 
             <section id="channels" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200">
-                <h2 class="text-2xl font-bold text-slate-900 mb-2">4. 활용 채널 선택</h2>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">3. 활용 채널 선택</h2>
                 <p class="text-slate-600 mb-6">주로 영상을 배포하실 채널에 <span class="font-bold">체크</span>해 주세요. 해당 플랫폼에 최적화하여 납품됩니다.</p>
                 <div id="channelCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="custom-checkbox rounded-xl p-4 cursor-pointer shadow-md hover:shadow-lg transition-all duration-200 flex items-center" role="checkbox" aria-checked="false" tabindex="0" data-value="인스타그램 릴스 (Reels)">
@@ -258,32 +221,23 @@
             </section>
             
             <section id="links" class="text-center">
-                 <h2 class="text-2xl font-bold text-slate-900 mb-6">5. 포트폴리오 및 레퍼런스</h2>
-                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200">
-                         <h3 class="text-xl font-bold text-slate-900 mb-2">🔗 저희 포트폴리오</h3>
-                         <p class="text-slate-600 mb-4">제작된 영상들의 퀄리티를 직접 확인해 보세요.</p>
-                         <a href="https://drive.google.com/drive/folders/1TB3FPJyT48y8z_EzP-TOGcOJcc23-6WF" target="_blank" rel="noopener noreferrer" class="inline-block bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 transition-colors shadow-lg">
-                             포트폴리오 및 성공 사례 보기
-                         </a>
+                 <h2 class="text-2xl font-bold text-slate-900 mb-6">4. 레퍼런스 첨부 (필수)</h2>
+                 <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">✨ 참고 레퍼런스 링크 (필수)</h3>
+                    <p class="text-slate-600 mb-4">원하는 영상 스타일의 참고 링크를 <span class="font-bold">최소 1개 이상</span> 입력해 주세요. (복수 추가 가능)</p>
+                    
+                    <div id="referenceLinksContainer" class="space-y-3">
+                        <!-- Initial link input field -->
                     </div>
-                    <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-xl border border-slate-200">
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">✨ 추가 레퍼런스 스타일 첨부 (복수 가능)</h3>
-                        <p class="text-slate-600 mb-4">특별히 원하는 영상 스타일이 있다면 아래 <span class="font-bold">[+ 참고 링크 추가] 버튼</span>을 눌러 링크를 입력해 주세요.</p>
-                        
-                        <div id="referenceLinksContainer" class="space-y-3">
-                            <!-- Initial link input field -->
-                        </div>
 
-                        <button id="addLinkButton" type="button" class="mt-4 w-full md:w-auto bg-teal-600 text-white font-semibold px-4 py-2 rounded-xl hover:bg-teal-700 transition-colors flex items-center justify-center mx-auto shadow-md">
-                            <span class="text-xl mr-2">+</span> 참고 링크 추가
-                        </button>
-                    </div>
-                 </div>
+                    <button id="addLinkButton" type="button" class="mt-4 w-full md:w-auto bg-teal-600 text-white font-semibold px-4 py-2 rounded-xl hover:bg-teal-700 transition-colors flex items-center justify-center mx-auto shadow-md">
+                        <span class="text-xl mr-2">+</span> 참고 링크 추가
+                    </button>
+                </div>
             </section>
 
             <div class="mt-16 text-center">
-                <button id="openModalButton" class="bg-teal-600 text-white font-bold text-xl px-10 py-4 rounded-xl shadow-2xl hover:bg-teal-700 transition-colors transform hover:scale-[1.02]">
+                <button id="openModalButton" class="text-white font-bold text-xl px-10 py-4 rounded-xl shadow-2xl transition-colors transform">
                     요청하기
                 </button>
             </div>
@@ -341,7 +295,6 @@
                         </div>
                     </div>
 
-                    <p class="text-sm text-center text-red-600 font-semibold pt-2">필수 정보를 모두 입력했는지 확인해 주세요.</p>
                 </div>
 
                 <div class="mt-8 flex justify-end space-x-3">
@@ -364,8 +317,6 @@
                     <p class="text-lg text-slate-600 mt-2">지금 바로 <span class="font-bold">상담 중인 카카오톡 채팅방</span>에 <span class="font-bold">붙여넣기(Ctrl+V)</span>하여 제출해 주세요!</p>
                 </div>
                 
-                <!-- The generic kakaotalk:// deep link is generally unreliable across all environments. Removing it and replacing with a generic instruction is safer. -->
-                
                 <button id="closeFinalModalButton" class="mt-4 w-full md:w-auto bg-teal-600 text-white font-semibold text-xl px-8 py-3 rounded-xl shadow-xl hover:bg-teal-700 transition-colors transform hover:scale-105">
                     확인 후 팝업 닫기
                 </button>
@@ -373,11 +324,9 @@
         </div>
     </div>
     
-    <!-- Toast Notification (Kept but not used in this flow) -->
     <div id="toast" class="hidden">텍스트가 클립보드에 복사되었습니다! 새 Google 문서에 붙여넣기(Ctrl+V) 해주세요.</div>
 
     <script>
-        // Checkbox Toggle Logic
         document.addEventListener('DOMContentLoaded', () => {
             const checkboxes = document.querySelectorAll('.custom-checkbox');
 
@@ -396,9 +345,40 @@
                 });
             });
 
-            // --- Dynamic Link Input Logic ---
+            const openModalButton = document.getElementById('openModalButton');
             const container = document.getElementById('referenceLinksContainer');
             const addButton = document.getElementById('addLinkButton');
+            const modal = document.getElementById('requestModal');
+            const formScreen = document.getElementById('formScreen');
+            const confirmationScreen = document.getElementById('confirmationScreen');
+            const modalSaveButton = document.getElementById('modalSaveButton');
+            const closeModalButton = document.getElementById('closeModalButton');
+            const closeFinalModalButton = document.getElementById('closeFinalModalButton');
+
+            const resetModalView = () => {
+                formScreen.classList.remove('hidden');
+                confirmationScreen.classList.add('hidden');
+            };
+
+            const updateRequestButtonState = () => {
+                const linkInputs = container.querySelectorAll('input[name="reference_link"]');
+                let hasValue = false;
+                linkInputs.forEach(input => {
+                    if (input.value.trim() !== "") {
+                        hasValue = true;
+                    }
+                });
+
+                if (hasValue) {
+                    openModalButton.disabled = false;
+                    openModalButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                    openModalButton.classList.add('bg-teal-600', 'hover:bg-teal-700', 'hover:scale-[1.02]');
+                } else {
+                    openModalButton.disabled = true;
+                    openModalButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+                    openModalButton.classList.remove('bg-teal-600', 'hover:bg-teal-700', 'hover:scale-[1.02]');
+                }
+            };
 
             const createInputField = (isInitial = false) => {
                 const wrapper = document.createElement('div');
@@ -409,6 +389,7 @@
                 input.name = 'reference_link';
                 input.placeholder = 'https://youtu.be/... (참고 영상 링크)';
                 input.className = 'flex-grow px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500';
+                input.addEventListener('input', updateRequestButtonState);
                 
                 wrapper.appendChild(input);
 
@@ -420,6 +401,7 @@
                     
                     removeButton.onclick = () => {
                         container.removeChild(wrapper);
+                        updateRequestButtonState();
                     };
                     wrapper.appendChild(removeButton);
                 }
@@ -431,27 +413,11 @@
             addButton.addEventListener('click', () => {
                 createInputField(false);
             });
-            // --- End Dynamic Link Input Logic ---
+            updateRequestButtonState(); // Set initial button state
 
-            // --- Modal and Save/Export Logic (Clipboard Copy + Confirmation Screen) ---
-            const modal = document.getElementById('requestModal');
-            const openModalButton = document.getElementById('openModalButton');
-            const formScreen = document.getElementById('formScreen');
-            const confirmationScreen = document.getElementById('confirmationScreen');
-            const modalSaveButton = document.getElementById('modalSaveButton');
-            const closeModalButton = document.getElementById('closeModalButton');
-            const closeFinalModalButton = document.getElementById('closeFinalModalButton');
-            
-            // Function to reset modal view
-            const resetModalView = () => {
-                formScreen.classList.remove('hidden');
-                confirmationScreen.classList.add('hidden');
-            };
-
-            // Modal Open/Close Handlers
             openModalButton.addEventListener('click', () => {
-                resetModalView(); // Ensure we show the form first
-                modal.classList.remove('hidden'); // Use standard Tailwind toggle
+                resetModalView();
+                modal.classList.remove('hidden');
             });
 
             closeModalButton.addEventListener('click', () => {
@@ -462,7 +428,6 @@
                 modal.classList.add('hidden');
             });
 
-            // Close modal when clicking outside (on the overlay)
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) {
                     modal.classList.add('hidden');
@@ -497,7 +462,6 @@
                 const channels = collectSelectedItems('channelCheckboxes');
                 const links = collectReferenceLinks();
                 
-                // Collect Client/Customer Info from modal inputs (Customer-facing fields)
                 const customerName = document.getElementById('customerName').value.trim() || '미입력';
                 const brandName = document.getElementById('brandName').value.trim() || '미입력';
                 const customerPhone = document.getElementById('customerPhone').value.trim() || '미입력';
@@ -508,7 +472,6 @@
                 let reportText = "[🎬 숏폼 제작 요청서 - 자동 생성]\n\n";
                 reportText += "==================================\n\n";
                 
-                // Detailed Client/Consult Info Block
                 reportText += "### 1. 고객 정보 및 연락처\n";
                 reportText += `- 고객명/담당자: ${customerName}\n`;
                 reportText += `- 업체명/브랜드명: ${brandName}\n`;
@@ -522,7 +485,7 @@
 
 
                 // Section 3: Content Type
-                reportText += "### 3. [선택] 주요 콘텐츠 유형\n";
+                reportText += "### 2. [선택] 주요 콘텐츠 유형\n";
                 if (contentTypes.length > 0) {
                     contentTypes.forEach(type => {
                         reportText += `- ✅ ${type}\n`;
@@ -533,7 +496,7 @@
                 reportText += "\n";
 
                 // Section 4: Channels
-                reportText += "### 4. [선택] 활용 채널\n";
+                reportText += "### 3. [선택] 활용 채널\n";
                 if (channels.length > 0) {
                     channels.forEach(channel => {
                         reportText += `- ✅ ${channel}\n`;
@@ -544,7 +507,7 @@
                 reportText += "\n";
 
                 // Section 5: Reference Links
-                reportText += "### 5. [입력] 참고 레퍼런스 링크\n";
+                reportText += "### 4. [필수] 참고 레퍼런스 링크\n";
                 if (links.length > 0) {
                     links.forEach((link, index) => {
                         reportText += `  ${index + 1}. ${link}\n`;
@@ -554,7 +517,6 @@
                 }
                 reportText += "\n";
 
-                // Section 6: Mandatory Requirements (Confirmation for the agency)
                 reportText += "==================================\n";
                 reportText += "⚠️ 필수 확인 사항:\n";
                 reportText += "- 최소 소스 파일 20개 이상 제공 필요\n";
@@ -568,21 +530,25 @@
                 const customerName = document.getElementById('customerName').value.trim();
                 const brandName = document.getElementById('brandName').value.trim();
                 const customerPhone = document.getElementById('customerPhone').value.trim();
+                const referenceLinks = collectReferenceLinks();
 
                 if (!customerName || !brandName || !customerPhone) {
                     alert("고객명, 업체명, 연락처는 필수로 입력해 주셔야 합니다.");
                     return;
                 }
 
+                if (referenceLinks.length < 1) {
+                    alert("최소 1개 이상의 참고 레퍼런스 링크를 입력해 주세요.");
+                    return;
+                }
+
                 const reportText = generateReportText();
                 let copySuccessful = false;
                 
-                // 1. Try modern API (navigator.clipboard) or fallback (document.execCommand)
                 try {
                     await navigator.clipboard.writeText(reportText);
                     copySuccessful = true;
                 } catch (err) {
-                    // Fallback using execCommand for environments that block navigator.clipboard
                     try {
                         const tempTextArea = document.createElement('textarea');
                         tempTextArea.value = reportText;
@@ -594,27 +560,25 @@
                         document.body.removeChild(tempTextArea);
                         copySuccessful = true;
                     } catch (err2) {
-                        copySuccessful = false; // Both attempts failed
+                        copySuccessful = false;
                     }
                 }
 
-                // Prepare and show the Confirmation Screen regardless of auto-copy success
                 formScreen.classList.add('hidden');
                 confirmationScreen.classList.remove('hidden');
                 
                 const confirmContent = document.getElementById('confirmationScreen').querySelector('.bg-green-50');
                 
                 if (copySuccessful) {
-                    // Success View
                     confirmContent.innerHTML = `
                         <h3 class="text-3xl font-bold text-green-700 mb-4 flex items-center justify-center">
                             <span class="mr-3">🎉 복사 완료!</span>
                         </h3>
                         <p class="text-xl text-slate-800 font-semibold">요청 내용이 클립보드에 복사되었습니다.</p>
-                        <p class="text-lg text-slate-600 mt-2">지금 바로 <span class="font-bold">상담 중인 카카오톡 채팅방</span>에 <span class="font-bold">붙여넣기(Ctrl+V)</span>하여 제출해 주세요!</p>
+                        <p class="text-lg text-red-600 font-bold mt-4">이제 카카오톡으로 전송해주세요!</p>
+                        <p class="text-md text-slate-600 mt-2">상담 중인 카카오톡 채팅방에 붙여넣기(Ctrl+V)하여 제출하시면 됩니다.</p>
                     `;
                 } else {
-                    // Manual Copy Fallback View
                     confirmContent.innerHTML = `
                         <h3 class="text-3xl font-bold text-red-600 mb-4 flex items-center justify-center">
                             <span class="mr-3">⚠️ 수동 복사 필요</span>
@@ -625,20 +589,23 @@
                         <button id="manualCopyButton" class="mt-3 bg-red-500 text-white font-bold px-6 py-2 rounded-xl hover:bg-red-600">
                             텍스트 복사하기
                         </button>
+                        <p id="manualCopySuccessMessage" class="hidden text-lg text-red-600 font-bold mt-4">복사 완료! 이제 카카오톡으로 전송해주세요!</p>
                     `;
                     
-                    // Attach manual copy handler for the fallback textarea
                     document.getElementById('manualCopyButton').addEventListener('click', () => {
                          const textarea = document.getElementById('manualTextarea');
                          textarea.select();
                          document.execCommand('copy');
-                         document.getElementById('manualCopyButton').textContent = '✅ 복사 완료!';
-                         document.getElementById('manualCopyButton').classList.replace('bg-red-500', 'bg-green-600');
+                         const button = document.getElementById('manualCopyButton');
+                         button.textContent = '✅ 복사 완료!';
+                         button.disabled = true;
+                         button.classList.replace('bg-red-500', 'bg-green-600');
+                         document.getElementById('manualCopySuccessMessage').classList.remove('hidden');
                     });
                 }
             });
-            // --- End Modal and Save/Export Logic ---
         });
     </script>
 </body>
 </html>
+
